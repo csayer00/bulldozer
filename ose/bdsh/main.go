@@ -15,20 +15,17 @@ func Pid() {
 
 func main() {
 	Pid()
-	
 	user := os.Getuid()
 	fmt.Println("User detected: ", user)
-
-	// Get working dir
-	wd, err := os.Getwd()
-	if err != nil {
-		fmt.Println(err)
-	}
-
+	// PATH is where it looks for apps/executabes
 	os.Setenv("PATH", "/bin:/sysbin")
-	shdb := libshapt.Initialize("bdsh", wd)
 	for {
-		cout := libshapt.Runsh(shdb)
+		// Get working dir
+		wd, err := os.Getwd()
+		if err != nil {
+			fmt.Println(err)
+		}
+		cout := libshapt.Runsh("bdsh", wd)
 		// I think interrupt keys we will handle by either initializing a TTY (not doing that now) or having a water thingy
 		// on a different thread
 		if cout[0] == "cd" {

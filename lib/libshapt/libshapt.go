@@ -12,15 +12,15 @@ import (
 	"strings"
 )
 
-func Runsh(shaptdb []string) []string {
+func Runsh(appname string, wd string) []string {
 	s := bufio.NewScanner(os.Stdin)
-	fmt.Printf("\033[1;97m%s %s> \033[0m", shaptdb[0], shaptdb[1])
+	fmt.Printf("\033[1;97m%s in %s> \033[0m", appname, wd)
 	if !s.Scan() {
 		return nil
 	}
 	w := strings.Fields(s.Text())
 	if len(w) == 0 {
-		return Runsh(shaptdb)
+		return Runsh(appname, wd)
 	}
 	kw1 := w[0]
 	kw2 := ""
@@ -29,11 +29,4 @@ func Runsh(shaptdb []string) []string {
 	}
 	//pack kw1 and 2 into one slice
 	return []string{kw1, kw2}
-}
-
-// This will probably be deprecated soon in favor of one singular Runsh() function,
-// but im too comfortable with this to do that
-func Initialize(appname string, wd string) []string {
-	shaptdb := []string{appname, wd}
-	return shaptdb
 }
