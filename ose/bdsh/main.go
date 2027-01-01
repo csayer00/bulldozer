@@ -15,7 +15,7 @@ func Pid() {
 
 func main() {
 	Pid()
-	os.Setenv("PATH", "/bin")
+	os.Setenv("PATH", "/bin:/sysbin")
 	shdb := libshapt.Initialize("bdsh")
 	for {
 		cout := libshapt.Runsh(shdb)
