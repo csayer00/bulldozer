@@ -3,16 +3,27 @@
 
 package main
 
-import (
-	"fmt"
-	"syscall"
-)
-
-func Pid() {
-	pid, _, _ := syscall.Syscall(syscall.SYS_GETPID, 0, 0, 0)
-    fmt.Println("cd is process:", pid)
-}
+import "fmt"
 
 func main() {
-	fmt.Println("Not implemented yet.")
+	fmt.Println("a")
 }
+
+// import (
+// 	"fmt"
+// 	"os"
+// 	"syscall"
+// )
+
+// func Pid() {
+// 	pid, _, _ := syscall.Syscall(syscall.SYS_GETPID, 0, 0, 0)
+//     fmt.Println("cd is process:", pid)
+// }
+
+// func main() {
+// 	Pid()
+// 	err := os.Chdir(os.Args[1])
+// 	if err != nil {
+// 		fmt.Println(err)
+// 	}
+// }

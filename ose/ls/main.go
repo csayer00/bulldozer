@@ -23,6 +23,7 @@ func main() {
 	if err != nil {
 		//Doing raw kernel error output because its a good message that i dont need to edit
 		fmt.Println(err)
+		os.Exit(1)
 	}
 
 	for _, file := range files {

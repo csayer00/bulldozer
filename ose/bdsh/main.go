@@ -16,6 +16,9 @@ func Pid() {
 func main() {
 	Pid()
 	
+	user := os.Getuid()
+	fmt.Println("User detected: ", user)
+
 	// Get working dir
 	wd, err := os.Getwd()
 	if err != nil {
@@ -28,12 +31,21 @@ func main() {
 		cout := libshapt.Runsh(shdb)
 		// I think interrupt keys we will handle by either initializing a TTY (not doing that now) or having a water thingy
 		// on a different thread
+		if cout[0] == "cd" {
+			dest := cout[1]
+			if dest == "" {
+				dest = "/"
+			}
+			if err := os.Chdir(dest); err != nil {
+				fmt.Println("cd:", err)
+			}
+		}
 		c := exec.Command(cout[0], cout[1:]...)
 		c.Stdin = os.Stdin
 		c.Stdout = os.Stdout
 		c.Stderr = os.Stderr
 		if err := c.Run(); err!=nil {
-			fmt.Println(err)
+			fmt.Println("Command failed with", err)
 		}
 	}
 }

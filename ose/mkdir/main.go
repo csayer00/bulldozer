@@ -5,6 +5,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"syscall"
 )
 
@@ -15,5 +16,12 @@ func Pid() {
 
 func main() {
 	Pid()
-	fmt.Println("Not implemented yet.")
+	if os.Args[1] == "" {
+		fmt.Println("Name of directory to create missing.")
+		os.Exit(1)
+	}
+	err := os.Mkdir(os.Args[1], 0755)
+	if err != nil {
+		fmt.Println(err)
+	}
 }

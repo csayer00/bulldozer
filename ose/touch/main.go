@@ -5,6 +5,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"syscall"
 )
 
@@ -15,5 +16,13 @@ func Pid() {
 
 func main() {
 	Pid()
-	fmt.Println("Not implemented yet.")
+	if os.Args[1] == "" {
+		fmt.Println("Name of file to create missing.")
+		os.Exit(1)
+	}
+	file, err := os.Create(os.Args[1])
+	if err != nil {
+		fmt.Println(err)
+	}
+	defer file.Close()
 }
