@@ -1,2 +1,5 @@
 fs/initrd.img
 fs/rootfs
+bulldozer-linux.iso
+ISO/
+ISO/boot/*

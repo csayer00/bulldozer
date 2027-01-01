@@ -15,6 +15,14 @@ func Pid() {
 func main() {
 	fmt.Println("Welcome to bulldozer init")
 	Pid()
+	if err := syscall.Mount("proc", "/proc", "proc", 0, ""); err != nil {
+	    fmt.Println("Mounting /proc failed:", err)
+	}
+	fmt.Println("Mounted /proc")
+	if err := syscall.Mount("sysfs", "/sys", "sysfs", 0, ""); err != nil {
+	    fmt.Println("Mounting /sys failed:", err)
+	}
+	fmt.Println("Mounted /sys")
 	fmt.Println("Starting bdsh")
 	c := exec.Command("/bin/bdsh")
 	c.Stdin = os.Stdin
@@ -24,3 +32,4 @@ func main() {
 		fmt.Println(err)
 	}
 }
+
