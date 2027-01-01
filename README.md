@@ -1,2 +1,2 @@
 # bulldozer
-Kinda a Linux distro written in go. I say 'kinda' because **literallt everything is exevuted from init**. Init is a shell.
+Kinda a Linux distro written in go. I say 'kinda' because **literally everything is executed from init**. Init is a shell.
