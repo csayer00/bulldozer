@@ -9,7 +9,7 @@ import (
 
 func Pid() {
 	pid, _, _ := syscall.Syscall(syscall.SYS_GETPID, 0, 0, 0)
-    fmt.Println("Proccess: ", pid)
+    fmt.Println("shutdown is process: ", pid)
 }
 
 func main() {

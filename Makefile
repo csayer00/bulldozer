@@ -9,8 +9,10 @@ INITRD := $(OUT)/initrd.img
 ENV    := CGO_ENABLED=0 GOOS=linux GOARCH=amd64
 FLAGS  := -trimpath -ldflags="-s -w -extldflags '-static'"
 
-EXECDIRS := $(wildcard ose/*)
-EXECBINS := $(patsubst ose/%,$(RFS)/bin/%,$(EXECDIRS))
+OSEDIRS := $(wildcard ose/*)
+CSEDIRS := $(wildcard cse/*)
+EXECBINS := $(patsubst ose/%,$(RFS)/bin/%,$(OSEDIRS)) \
+			$(patsubst cse/%,$(RFS)/sysbin/%,$(CSEDIRS))
 
 # telling what it can make
 .PHONY: all initrd clean 
@@ -25,6 +27,12 @@ $(RFS)/init: main.go go.mod
 # compile the commands from ose/ into the rootfs/bin/
 $(RFS)/bin/%: ose/%/main.go go.mod
 	@mkdir -p $(RFS)/bin
+	$(ENV) go build $(FLAGS) -o $@ ./$<
+	chmod +x $@
+
+# compile the commands from cse/ into the rootfs/sysbin/
+$(RFS)/sysbin/%: cse/%/main.go go.mod
+	@mkdir -p $(RFS)/sysbin
 	$(ENV) go build $(FLAGS) -o $@ ./$<
 	chmod +x $@
 
