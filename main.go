@@ -7,14 +7,14 @@ import (
 	"syscall"
 )
 
-func pid() {
+func Pid() {
 	pid, _, _ := syscall.Syscall(syscall.SYS_GETPID, 0, 0, 0)
     fmt.Println("Proccess: ", pid)
 }
 
 func main() {
 	fmt.Println("Welcome to bulldozer init")
-	pid()
+	Pid()
 	fmt.Println("Starting bdsh")
 	c := exec.Command("/bin/bdsh")
 	c.Stdin = os.Stdin
