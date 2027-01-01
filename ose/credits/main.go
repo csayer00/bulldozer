@@ -10,7 +10,7 @@ import (
 
 func Pid() {
 	pid, _, _ := syscall.Syscall(syscall.SYS_GETPID, 0, 0, 0)
-    fmt.Println("credits is proccess: ", pid)
+    fmt.Println("credits is proccess:", pid)
 }
 
 func main() {
