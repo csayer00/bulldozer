@@ -5,16 +5,9 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
-	"syscall"
 )
 
-func Pid() {
-	pid, _, _ := syscall.Syscall(syscall.SYS_GETPID, 0, 0, 0)
-    fmt.Println("bdsh is proccess:", pid)
-}
-
 func main() {
-	Pid()
 	user := os.Getuid()
 	fmt.Println("User detected: ", user)
 	// PATH is where it looks for apps/executabes
@@ -37,6 +30,7 @@ func main() {
 				fmt.Println("cd:", err)
 			}
 		}
+		os.Setenv("PATH", fmt.Sprintf("/bin:/sysbin:%s", wd))
 		c := exec.Command(cout[0], cout[1:]...)
 		c.Stdin = os.Stdin
 		c.Stdout = os.Stdout

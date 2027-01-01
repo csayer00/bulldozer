@@ -6,16 +6,9 @@ package main
 import (
 	"fmt"
 	"os"
-	"syscall"
 )
 
-func Pid() {
-	pid, _, _ := syscall.Syscall(syscall.SYS_GETPID, 0, 0, 0)
-    fmt.Println("touch is process:", pid)
-}
-
 func main() {
-	Pid()
 	if os.Args[1] == "" {
 		fmt.Println("Name of file to create missing.")
 		os.Exit(1)

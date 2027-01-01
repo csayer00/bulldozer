@@ -6,9 +6,6 @@ Use make and it will build all Go files in ose/[appname]/main.go. The Makefile a
 
 ## Making apps
 
-> [!IMPORTANT]
-> If you want your app in this repo and not in another repo or in a fork of this, it currently needs to print the PID and executable location.
-
 > [!NOTE]
 > Important system binaries like shutdown and reboot should go in cse/
 
