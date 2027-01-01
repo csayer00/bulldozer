@@ -10,7 +10,7 @@ ENV    := CGO_ENABLED=0 GOOS=linux GOARCH=amd64
 FLAGS  := -trimpath -ldflags="-s -w -extldflags '-static'"
 
 EXECDIRS := $(wildcard ose/*)
-EXECBINS := $(patsubst ose/%,$(RFS)/bin/%,%(EXECDIRS))
+EXECBINS := $(patsubst ose/%,$(RFS)/bin/%,$(EXECDIRS))
 
 # telling what it can make
 .PHONY: all initrd clean 

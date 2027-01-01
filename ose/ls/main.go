@@ -3,9 +3,22 @@
 package main
 
 import (
-  "fmt"
+	"fmt"
+	"os"
 )
 
 func main() {
-  fmt.Println("If you are seeing this, this means ls executed. Go finish this.")
+    targ := os.Args[1]
+	if targ == "" || len(targ) <= 0 {
+		targ = "."
+	}
+	files, err := os.ReadDir(targ)
+	if err != nil {
+		//Doing raw kernel error output because its a good message that i dont need to edit
+		fmt.Println(err)
+	}
+
+	for _, file := range files {
+		fmt.Println(file.Name())
+	}
 }

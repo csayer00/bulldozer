@@ -1,0 +1,5 @@
+This snake implementation in Go was not made by me, Cary Sayer!
+All credits and support go to pxsa on GitHub!
+
+This is the GitHub page:
+http://github.com/pxsa/snake
