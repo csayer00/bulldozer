@@ -14,7 +14,7 @@ import (
 
 func Runsh(shaptdb []string) []string {
 	s := bufio.NewScanner(os.Stdin)
-	fmt.Printf("\033[1;97m%s> \033[0m", shaptdb[0])
+	fmt.Printf("\033[1;97m%s %s> \033[0m", shaptdb[0], shaptdb[1])
 	if !s.Scan() {
 		return nil
 	}
@@ -33,7 +33,7 @@ func Runsh(shaptdb []string) []string {
 
 // This will probably be deprecated soon in favor of one singular Runsh() function,
 // but im too comfortable with this to do that
-func Initialize(appname string) []string {
-	shaptdb := []string{appname}
+func Initialize(appname string, wd string) []string {
+	shaptdb := []string{appname, wd}
 	return shaptdb
 }

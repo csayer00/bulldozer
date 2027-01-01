@@ -15,8 +15,15 @@ func Pid() {
 
 func main() {
 	Pid()
+	
+	// Get working dir
+	wd, err := os.Getwd()
+	if err != nil {
+		fmt.Println(err)
+	}
+
 	os.Setenv("PATH", "/bin:/sysbin")
-	shdb := libshapt.Initialize("bdsh")
+	shdb := libshapt.Initialize("bdsh", wd)
 	for {
 		cout := libshapt.Runsh(shdb)
 		// I think interrupt keys we will handle by either initializing a TTY (not doing that now) or having a water thingy
