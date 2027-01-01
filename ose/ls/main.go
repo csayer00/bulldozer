@@ -5,9 +5,16 @@ package main
 import (
 	"fmt"
 	"os"
+	"syscall"
 )
 
+func Pid() {
+	pid, _, _ := syscall.Syscall(syscall.SYS_GETPID, 0, 0, 0)
+    fmt.Println("Proccess: ", pid)
+}
+
 func main() {
+	Pid()
     targ := os.Args[1]
 	if targ == "" || len(targ) <= 0 {
 		targ = "."

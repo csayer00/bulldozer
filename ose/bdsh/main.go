@@ -5,9 +5,16 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"syscall"
 )
 
+func Pid() {
+	pid, _, _ := syscall.Syscall(syscall.SYS_GETPID, 0, 0, 0)
+    fmt.Println("Proccess: ", pid)
+}
+
 func main() {
+	Pid()
 	os.Setenv("PATH", "/bin")
 	shdb := libshapt.Initialize("bdsh")
 	for {
