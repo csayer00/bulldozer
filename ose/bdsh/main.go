@@ -8,8 +8,6 @@ import (
 )
 
 func main() {
-	user := os.Getuid()
-	fmt.Println("User detected: ", user)
 	// PATH is where it looks for apps/executabes
 	os.Setenv("PATH", "/bin:/sysbin")
 	for {
