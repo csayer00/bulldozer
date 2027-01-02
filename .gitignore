@@ -1,6 +1,7 @@
 fs/initrd.img
 fs/rootfs
+fs/initfs
 bulldozer-linux.iso
 ISO/
 ISO/boot/*
-RootWritableFS.qcow2
+fs/RootWritableFS.qcow2

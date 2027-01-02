@@ -9,7 +9,7 @@ import (
 
 func main() {
 	// PATH is where it looks for apps/executabes
-	os.Setenv("PATH", "/bin:/sysbin")
+	os.Setenv("PATH", "/bin:/sbin")
 	for {
 		// Get working dir
 		wd, err := os.Getwd()
