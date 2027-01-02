@@ -39,8 +39,8 @@ func main() {
 	handleerr("Make temp root dir", os.MkdirAll("/tmproot", 0755))
 	handleerr("Mount temp root", syscall.Mount("/dev/sda1", "/tmproot", "ext4", 0, ""))
 	for _, d := range []string{"/proc", "/sys", "/dev"} {
-		handleerr("make directory "+d, os.MkdirAll("/newroot"+d, 0755))
-		handleerr("move directory "+d, syscall.Mount(d, "/newroot"+d, "", syscall.MS_MOVE, ""))
+		handleerr("make directory "+d, os.MkdirAll("/tmproot"+d, 0755))
+		handleerr("move directory "+d, syscall.Mount(d, "/tmproot"+d, "", syscall.MS_MOVE, ""))
 	}
 	handleerr("change directory", os.Chdir("/tmproot"))
 	handleerr("move root fs", syscall.Mount(".", "/", "", syscall.MS_MOVE, ""))

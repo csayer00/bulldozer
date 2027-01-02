@@ -8,6 +8,7 @@ import (
 )
 
 func main() {
+	fmt.Println("bdsh started")
 	// PATH is where it looks for apps/executabes
 	os.Setenv("PATH", "/bin:/sbin")
 	for {
