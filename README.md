@@ -1,8 +1,26 @@
 # bulldozer
-Kinda a Linux distro written in go. I say 'kinda' because **literally everything is executed from init**. Init is a shell.
+Minimal linux distro + go implementation of some utilities. Included kernel [here](/kernel/vmlinuz-7.3.9-x86_64) is a Fedora Core 45 kernel 7.3.9 from my Bazzite installation.
+
+> [!WARNING]
+> Currently the Go runtime will fail if you crun a command such as `ls` or `cd` without any extra parameters. This happened because i was trying to allow more parameters. I'll fix it soon
 
 ## Building
-Use make and it will build all Go files in ose/[appname]/main.go. The Makefile already ensures that everything will go in the right place and named the correct thing, so everything isnt ```main``` in /bin on the rootfs
+Root permissions required to build
+### Build requirements
+| Package  | Commands | Note |
+| -------- | -------- | ---- |
+| golang    | go     |      |
+| make    | make     |      |
+| cpio    | cpio     |      |
+| gzip    | gzip     |      |
+| findutils    | find     |      |
+| qemu-utils    | qemu-img, qemu-nbd     | qemu-img on Arch, you also need to install qemu-system-x86_64 if you are using qemu.sh |
+| parted    | parted     |      |
+| e2fsprogs    | mkfs.ext4     |      |
+| sudo    | sudo     |   Makefile is coded to use sudo to run commands as root   |
+
+### Building
+Use make and it will build all Go files in ose/[appname]/, cse/appname/, build the stage 1 init and pack it into the initrd, create the rootfs qcow2 with compiled bins from /ose/ in /bin/ and /cse/ /sbin/, and put the initrd.img in fs/ aswell as the RootWritableFS.qcow2. Also in fs/ is the file sctucture before packing. initfs/ is empty because it only holds `init` which is stage 1 of init and then it mounts and bootstraps the ext4 fs on RootWritableFS.qcow2 to get to a shell. If you plan to edit the qemu.sh or the root mounting portion of stage1 init (./main.go) make sure te device names are matching. Additional files you wanna add to the rootfs can go in rootfs_include
 
 ## Making apps
 
@@ -15,7 +33,7 @@ Create a folder with your apps name in ose/ and the folder name will be the exec
 mkdir ose/snake/
 touch main.go
 # Of course, replace the input dir with the location of your Go library
-cp ~/projects/snake/lib/libsnakeengine.go /ose/snake
+cp ~/projects/snake/lib/libsnakeengine.go /ose/snake/
 
 make all
 ls fs/rootfs/bin
@@ -27,11 +45,8 @@ chmod +x ./qmeu.sh
 ```
 In QEMU after kernel logs (pid after bdsh start may vary):
 ```
-Welcome to bulldozer init
-Proccess:  1
-Starting bdsh
-Proccess:  126
-bdsh> snake
+(bdi stage 1 and 2 debug msgs)
+bdsh in /> snake
 ```
 
 ## Running in QEMU
