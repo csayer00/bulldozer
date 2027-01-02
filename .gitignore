@@ -3,3 +3,4 @@ fs/rootfs
 bulldozer-linux.iso
 ISO/
 ISO/boot/*
+RootWritableFS.qcow2

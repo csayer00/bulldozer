@@ -8,10 +8,7 @@ import (
 )
 
 func main() {
-    targ := os.Args[1]
-	if targ == "" || len(targ) <= 0 {
-		targ = "."
-	}
+	targ := os.Args[1]
 	files, err := os.ReadDir(targ)
 	if err != nil {
 		//Doing raw kernel error output because its a good message that i dont need to edit

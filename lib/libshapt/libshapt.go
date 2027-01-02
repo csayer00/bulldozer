@@ -22,11 +22,11 @@ func Runsh(appname string, wd string) []string {
 	if len(w) == 0 {
 		return Runsh(appname, wd)
 	}
-	kw1 := w[0]
-	kw2 := ""
-	if len(w) > 1 {
-		kw2 = w[1]
-	}
+	// kw1 := w[0]
+	// kw2 := ""
+	// if len(w) > 1 {
+	// 	kw2 = w[1]
+	// }
 	//pack kw1 and 2 into one slice
-	return []string{kw1, kw2}
+	return w
 }

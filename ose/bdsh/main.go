@@ -28,6 +28,7 @@ func main() {
 				fmt.Println("cd:", err)
 			}
 		}
+		fmt.Printf("Debug params %q\n", cout)
 		c := exec.Command(cout[0], cout[1:]...)
 		c.Stdin = os.Stdin
 		c.Stdout = os.Stdout
