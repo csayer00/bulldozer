@@ -30,7 +30,6 @@ func main() {
 				fmt.Println("cd:", err)
 			}
 		}
-		os.Setenv("PATH", fmt.Sprintf("/bin:/sysbin:%s", wd))
 		c := exec.Command(cout[0], cout[1:]...)
 		c.Stdin = os.Stdin
 		c.Stdout = os.Stdout
